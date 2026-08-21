@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Functions need the Node 18+ runtime for the modern Response API
+[functions]
+  node_bundler = "esbuild"
+
+# Chrome wants the manifest served as a manifest type; Netlify's default
+# sniffing gives .webmanifest application/octet-stream, which some browsers
+# refuse — and a rejected manifest means no proper install prompt.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+# The service worker must never be cached, or a stale copy keeps serving the
+# old app shell and updates never reach the device.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+# Vite fingerprints these filenames, so they're safe to cache forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

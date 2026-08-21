@@ -1,0 +1,33 @@
+{
+  "name": "SYNAPSE — Neuroimmunology companion",
+  "short_name": "SYNAPSE",
+  "description": "Your transition, learning and daily-tracking companion for neuroimmunologic conditions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2E9DE",
+  "theme_color": "#F2E9DE",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Emergency",
+      "short_name": "Emergency",
+      "description": "Emergency contacts, relapse steps and ER summary",
+      "url": "/?tab=emergency",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ask the coach",
+      "short_name": "Coach",
+      "description": "Open the AI coach chat",
+      "url": "/?tab=coach",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
